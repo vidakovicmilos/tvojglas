@@ -1,0 +1,19 @@
+# CodeIgniter cache
+/writable/cache/*
+
+# CodeIgniter logs
+/writable/logs/*
+
+# Sessions
+/writable/session/*
+
+# Temporary uploads
+/writable/uploads/*
+
+# PHPUnit cache
+.phpunit.cache/
+.phpunit.result.cache
+
+# Operating system files
+.DS_Store
+Thumbs.db
