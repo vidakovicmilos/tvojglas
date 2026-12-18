@@ -37,28 +37,61 @@
 
             <h1>Kreiraj nalog</h1>
 
-            <form class="register-form">
+            <?php
+            $errors = session('errors') ?? [];
+            $old    = session('old') ?? [];
+            ?>
+
+            <?php if (session('success')): ?>
+                <div class="alert alert-success"><?= esc(session('success')) ?></div>
+            <?php endif ?>
+
+            <?php if (session('error')): ?>
+                <div class="alert alert-error"><?= esc(session('error')) ?></div>
+            <?php endif ?>
+
+            <form class="register-form" method="post" action="<?= base_url('register') ?>" novalidate>
+                <?= csrf_field() ?>
+
                 <div class="form-group">
                     <label for="username">Korisničko ime</label>
-                    <input type="text" id="username" name="username" autocomplete="username">
+                    <input type="text" id="username" name="username" autocomplete="username" maxlength="50"
+                        value="<?= esc($old['username'] ?? '') ?>"
+                        class="<?= isset($errors['username']) ? 'is-invalid' : '' ?>">
+                    <?php if (isset($errors['username'])): ?>
+                        <p class="field-error"><?= esc($errors['username']) ?></p>
+                    <?php endif ?>
                 </div>
 
                 <div class="form-group">
                     <label for="fullName">Ime i prezime</label>
-                    <input type="text" id="fullName" name="fullName" autocomplete="name">
+                    <input type="text" id="fullName" name="fullName" autocomplete="name" maxlength="100"
+                        value="<?= esc($old['fullName'] ?? '') ?>"
+                        class="<?= isset($errors['fullName']) ? 'is-invalid' : '' ?>">
+                    <?php if (isset($errors['fullName'])): ?>
+                        <p class="field-error"><?= esc($errors['fullName']) ?></p>
+                    <?php endif ?>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Lozinka</label>
-                    <input type="password" id="password" name="password" autocomplete="new-password">
+                    <input type="password" id="password" name="password" autocomplete="new-password"
+                        class="<?= isset($errors['password']) ? 'is-invalid' : '' ?>">
+                    <?php if (isset($errors['password'])): ?>
+                        <p class="field-error"><?= esc($errors['password']) ?></p>
+                    <?php endif ?>
                 </div>
 
                 <div class="form-group">
                     <label for="confirmPassword">Potvrda lozinke</label>
-                    <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password">
+                    <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password"
+                        class="<?= isset($errors['confirmPassword']) ? 'is-invalid' : '' ?>">
+                    <?php if (isset($errors['confirmPassword'])): ?>
+                        <p class="field-error"><?= esc($errors['confirmPassword']) ?></p>
+                    <?php endif ?>
                 </div>
 
-                <button type="button" class="btn-primary">Kreiraj nalog</button>
+                <button type="submit" class="btn-primary">Kreiraj nalog</button>
             </form>
 
             <p class="login-text">

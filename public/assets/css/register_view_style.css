@@ -8,6 +8,10 @@
   --light-bg: #f4f8ff;
   --button-text: #082653;
   --border: #d5e2f5;
+  --error: #c62828;
+  --error-bg: #fdecec;
+  --success: #1b7a3d;
+  --success-bg: #e8f6ee;
 }
 
 * {
@@ -169,6 +173,38 @@ main {
   border-color: var(--blue);
   background: var(--white);
   box-shadow: 0 0 0 3px rgba(23, 105, 194, 0.15);
+}
+
+/* VALIDATION MESSAGES */
+
+.form-group input.is-invalid {
+  border-color: var(--error);
+}
+
+.field-error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--error);
+}
+
+.alert {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.alert-success {
+  color: var(--success);
+  background: var(--success-bg);
+  border: 1px solid var(--success);
+}
+
+.alert-error {
+  color: var(--error);
+  background: var(--error-bg);
+  border: 1px solid var(--error);
 }
 
 /* BUTTON (same style as welcome page primary button) */
