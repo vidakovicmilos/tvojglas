@@ -1,0 +1,261 @@
+:root {
+  --dark-blue: #0b1f4d;
+  --primary-blue: #123b82;
+  --blue: #1769c2;
+  --light-blue: #55b8ff;
+  --light-blue-hover: #80cbff;
+  --white: #ffffff;
+  --light-bg: #f4f8ff;
+  --button-text: #082653;
+  --border: #d5e2f5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--dark-blue),
+    var(--primary-blue),
+    var(--blue)
+  );
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER (same as welcome page) */
+
+header {
+  padding: 30px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo a {
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.logo a:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+.logo .tvoj {
+  color: var(--white);
+}
+
+.logo .glas {
+  color: var(--light-blue);
+}
+
+/* NAVIGATION BUTTONS (same as welcome page) */
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-buttons a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 21px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.nav-login {
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.nav-login:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--light-blue);
+  transform: translateY(-2px);
+}
+
+.nav-register {
+  background: var(--light-blue);
+  color: var(--button-text);
+  border: 1px solid var(--light-blue);
+}
+
+.nav-register:hover {
+  background: var(--light-blue-hover);
+  border-color: var(--light-blue-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(85, 184, 255, 0.3);
+}
+
+/* MAIN CONTENT */
+
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* REGISTER CARD */
+
+.register-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--white);
+  color: var(--dark-blue);
+  border-radius: 16px;
+  padding: 40px 35px;
+  box-shadow: 0 15px 40px rgba(11, 31, 77, 0.3);
+}
+
+.register-card h1 {
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 28px;
+  color: var(--blue);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--dark-blue);
+  background: var(--light-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(23, 105, 194, 0.15);
+}
+
+/* BUTTON (same style as welcome page primary button) */
+
+.btn-primary {
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px 25px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  color: var(--button-text);
+  background: var(--light-blue);
+  border: 2px solid var(--light-blue);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: var(--light-blue-hover);
+  border-color: var(--light-blue-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(85, 184, 255, 0.3);
+}
+
+.login-text {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--primary-blue);
+}
+
+.login-text a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-text a:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER (same as welcome page) */
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: #b9d8fa;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+footer strong {
+  color: var(--white);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+  header {
+    padding: 25px 7%;
+    flex-direction: column;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .nav-buttons {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-buttons a {
+    padding: 10px 15px;
+  }
+
+  main {
+    padding: 20px 15px;
+  }
+
+  .register-card {
+    padding: 30px 20px;
+  }
+
+  .register-card h1 {
+    font-size: 26px;
+  }
+}
