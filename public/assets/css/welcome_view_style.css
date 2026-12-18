@@ -13,8 +13,14 @@ body {
   flex-direction: column;
 }
 
+/* HEADER */
+
 header {
   padding: 30px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .logo {
@@ -37,12 +43,6 @@ header {
   transform: translateY(-2px);
 }
 
-.logo a:visited,
-.logo a:active,
-.logo a:focus {
-  text-decoration: none;
-}
-
 .logo .tvoj {
   color: #ffffff;
 }
@@ -50,6 +50,49 @@ header {
 .logo .glas {
   color: #55b8ff;
 }
+
+/* NAVIGATION BUTTONS */
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-buttons a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 21px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.nav-login {
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.nav-login:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #55b8ff;
+  transform: translateY(-2px);
+}
+
+.nav-register {
+  background: #55b8ff;
+  color: #082653;
+  border: 1px solid #55b8ff;
+}
+
+.nav-register:hover {
+  background: #80cbff;
+  border-color: #80cbff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(85, 184, 255, 0.3);
+}
+
+/* MAIN CONTENT */
 
 main {
   flex: 1;
@@ -97,6 +140,54 @@ h1 span {
   margin: 0 auto;
 }
 
+/* MAIN BUTTONS */
+
+.main-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.main-buttons a {
+  display: inline-block;
+  min-width: 165px;
+  padding: 15px 25px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background: #55b8ff;
+  color: #082653;
+  border: 2px solid #55b8ff;
+}
+
+.btn-primary:hover {
+  background: #80cbff;
+  border-color: #80cbff;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(85, 184, 255, 0.3);
+}
+
+.btn-secondary {
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  background: transparent;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #55b8ff;
+  transform: translateY(-4px);
+}
+
+/* DECORATION */
+
 .decoration {
   width: 75px;
   height: 4px;
@@ -104,6 +195,8 @@ h1 span {
   border-radius: 10px;
   margin: 35px auto 0;
 }
+
+/* FOOTER */
 
 footer {
   text-align: center;
@@ -117,16 +210,38 @@ footer strong {
   color: white;
 }
 
+/* RESPONSIVE DESIGN */
+
 @media (max-width: 600px) {
   header {
     padding: 25px 7%;
+    flex-direction: column;
   }
 
   .logo {
     font-size: 28px;
   }
 
+  .nav-buttons {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-buttons a {
+    padding: 10px 15px;
+  }
+
   .description {
     font-size: 16px;
+  }
+
+  .main-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .main-buttons a {
+    width: 100%;
+    max-width: 280px;
   }
 }
