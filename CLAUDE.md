@@ -75,3 +75,49 @@ Tests under `tests/database` use the `tests` DB group in `app/Config/Database.ph
 - Communicate with me in English.
 - Explain important technical decisions in simple language.
 - Tell me which files you modified and why.
+
+## UI Design and Branding
+
+Maintain a consistent visual identity throughout TvojGlas, using the existing welcome page as the brand reference.
+
+### Brand Colors
+
+- Primary dark blue: `#0b1f4d`
+- Primary blue: `#123b82`
+- Blue: `#1769c2`
+- Accent light blue: `#55b8ff`
+- White: `#ffffff`
+- Light background: `#f4f8ff`
+
+Use CSS variables for shared colors whenever possible.
+
+### Application Design
+
+- White should be the dominant color throughout the main application.
+- Use light backgrounds, clean layouts and plenty of whitespace.
+- Use blue as the primary brand color for buttons, links, highlights and important UI elements.
+- Use dark blue for text, headings and navigation elements where appropriate.
+- Keep the interface simple, modern and easy to navigate.
+- Avoid unnecessary gradients, shadows and decorative elements.
+- The welcome page is an exception and should retain its existing dark blue gradient design.
+
+### Logo and Favicon
+
+- Keep the existing TvojGlas logo in the header on all application pages.
+- "Tvoj" must be white and "Glas" light blue.
+- Use a dark blue header background so the logo remains clearly visible.
+- Keep the existing blue favicon with the white checkmark.
+- Do not redesign the logo or favicon without my permission.
+
+### Responsive Design
+
+- All pages must work properly on desktop, tablet and mobile.
+- Forms, tables, navigation and other components must adapt to smaller screens.
+- Avoid horizontal scrolling on mobile devices.
+
+### General Guidelines
+
+- Reuse shared CSS styles and avoid unnecessary duplication.
+- Maintain consistent typography, spacing, buttons and colors.
+- Do not introduce additional CSS frameworks or libraries without my permission.
+- Preserve existing designs unless I explicitly request changes.
