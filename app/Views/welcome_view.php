@@ -22,13 +22,26 @@
         </div>
 
         <nav class="nav-buttons">
-            <a href="<?= base_url('login') ?>" class="nav-login">
-                Uloguj se
-            </a>
+            <?php if (session()->get('isLoggedIn')): ?>
+                <a href="<?= base_url('home') ?>" class="nav-register">
+                    Početna
+                </a>
 
-            <a href="<?= base_url('register') ?>" class="nav-register">
-                Kreiraj nalog
-            </a>
+                <form action="<?= base_url('logout') ?>" method="post">
+                    <?= csrf_field() ?>
+                    <button type="submit" class="nav-login">
+                        Odjavi se
+                    </button>
+                </form>
+            <?php else: ?>
+                <a href="<?= base_url('login') ?>" class="nav-login">
+                    Uloguj se
+                </a>
+
+                <a href="<?= base_url('register') ?>" class="nav-register">
+                    Kreiraj nalog
+                </a>
+            <?php endif; ?>
         </nav>
     </header>
 
@@ -51,13 +64,26 @@
             </p>
 
             <div class="main-buttons">
-                <a href="<?= base_url('register') ?>" class="btn-primary">
-                    Kreiraj nalog
-                </a>
+                <?php if (session()->get('isLoggedIn')): ?>
+                    <a href="<?= base_url('home') ?>" class="btn-primary">
+                        Početna
+                    </a>
 
-                <a href="<?= base_url('login') ?>" class="btn-secondary">
-                    Uloguj se
-                </a>
+                    <form action="<?= base_url('logout') ?>" method="post">
+                        <?= csrf_field() ?>
+                        <button type="submit" class="btn-secondary">
+                            Odjavi se
+                        </button>
+                    </form>
+                <?php else: ?>
+                    <a href="<?= base_url('register') ?>" class="btn-primary">
+                        Kreiraj nalog
+                    </a>
+
+                    <a href="<?= base_url('login') ?>" class="btn-secondary">
+                        Uloguj se
+                    </a>
+                <?php endif; ?>
             </div>
 
             <div class="decoration"></div>

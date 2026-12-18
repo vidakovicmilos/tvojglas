@@ -5,9 +5,11 @@ use CodeIgniter\Router\RouteCollection;
 /** @var RouteCollection $routes */
 $routes->get('/', 'WelcomeController::index');
 
-$routes->get('register', 'RegisterController::index');
-$routes->post('register', 'RegisterController::store');
-$routes->get('login', 'LoginController::index');
-$routes->post('login', 'LoginController::authenticate');
+// Only for users who are not logged in; logged-in users are sent to /home.
+$routes->get('register', 'RegisterController::index', ['filter' => 'guest']);
+$routes->post('register', 'RegisterController::store', ['filter' => 'guest']);
+$routes->get('login', 'LoginController::index', ['filter' => 'guest']);
+$routes->post('login', 'LoginController::authenticate', ['filter' => 'guest']);
+$routes->post('logout', 'LoginController::logout');
 
 $routes->get('home', 'HomeController::index', ['filter' => 'auth']);

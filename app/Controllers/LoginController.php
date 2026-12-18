@@ -66,6 +66,14 @@ class LoginController extends BaseController
             'isLoggedIn' => true,
         ]);
 
-        return redirect()->to('home');
+        return redirect()->to('/');
+    }
+
+    public function logout()
+    {
+        // Removes all session data, so the user is no longer logged in.
+        session()->destroy();
+
+        return redirect()->to('/');
     }
 }
