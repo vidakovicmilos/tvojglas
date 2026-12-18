@@ -37,18 +37,38 @@
 
             <h1>Uloguj se</h1>
 
-            <form class="register-form">
+            <?php
+            $errors = session('errors') ?? [];
+            $old    = session('old') ?? [];
+            ?>
+
+            <?php if (session('error')): ?>
+                <div class="alert alert-error"><?= esc(session('error')) ?></div>
+            <?php endif ?>
+
+            <form class="register-form" method="post" action="<?= base_url('login') ?>" novalidate>
+                <?= csrf_field() ?>
+
                 <div class="form-group">
                     <label for="username">Korisničko ime</label>
-                    <input type="text" id="username" name="username" autocomplete="username">
+                    <input type="text" id="username" name="username" autocomplete="username"
+                        value="<?= esc($old['username'] ?? '') ?>"
+                        class="<?= isset($errors['username']) ? 'is-invalid' : '' ?>">
+                    <?php if (isset($errors['username'])): ?>
+                        <p class="field-error"><?= esc($errors['username']) ?></p>
+                    <?php endif ?>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Lozinka</label>
-                    <input type="password" id="password" name="password" autocomplete="current-password">
+                    <input type="password" id="password" name="password" autocomplete="current-password"
+                        class="<?= isset($errors['password']) ? 'is-invalid' : '' ?>">
+                    <?php if (isset($errors['password'])): ?>
+                        <p class="field-error"><?= esc($errors['password']) ?></p>
+                    <?php endif ?>
                 </div>
 
-                <button type="button" class="btn-primary">Uloguj se</button>
+                <button type="submit" class="btn-primary">Uloguj se</button>
             </form>
 
             <p class="login-text">
