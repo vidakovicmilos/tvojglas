@@ -1,0 +1,254 @@
+:root {
+  --dark-blue: #0b1f4d;
+  --primary-blue: #123b82;
+  --blue: #1769c2;
+  --light-blue: #55b8ff;
+  --light-blue-hover: #80cbff;
+  --white: #ffffff;
+  --light-bg: #f4f8ff;
+  --button-text: #082653;
+  --border: #d5e2f5;
+  --muted-text: #5a6b8c;
+  --admin-red: #c62828;
+  --admin-red-bg: #fdecec;
+  --admin-red-border: #f5c2c2;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background: var(--light-bg);
+  color: var(--dark-blue);
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER (dark blue, so the logo stays visible) */
+
+header {
+  background: var(--dark-blue);
+  padding: 22px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo a {
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.logo a:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+.logo .tvoj {
+  color: var(--white);
+}
+
+.logo .glas {
+  color: var(--light-blue);
+}
+
+/* NAVIGATION */
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* The logout form must not affect the button layout. */
+.nav-buttons form {
+  display: contents;
+}
+
+.nav-buttons a,
+.nav-buttons button {
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 21px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.nav-link {
+  color: var(--white);
+  border: 1px solid transparent;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* The page that is currently open. */
+.nav-link.active {
+  color: var(--light-blue);
+  border-color: var(--light-blue);
+}
+
+.nav-logout {
+  background: var(--light-blue);
+  color: var(--button-text);
+  border: 1px solid var(--light-blue);
+}
+
+.nav-logout:hover {
+  background: var(--light-blue-hover);
+  border-color: var(--light-blue-hover);
+  transform: translateY(-2px);
+}
+
+/* MAIN CONTENT */
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 35px;
+}
+
+.profile-card h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--blue);
+  margin-bottom: 24px;
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+.profile-row dt {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted-text);
+}
+
+.profile-row dd {
+  font-size: 16px;
+  font-weight: 700;
+  text-align: right;
+  /* Long usernames or names must not cause horizontal scrolling. */
+  overflow-wrap: anywhere;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  font-size: 13px;
+  color: var(--blue);
+  background: var(--light-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+/* Administrators get a red badge; students keep the default blue one. */
+.role-badge.role-admin {
+  color: var(--admin-red);
+  background: var(--admin-red-bg);
+  border-color: var(--admin-red-border);
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: var(--muted-text);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+footer strong {
+  color: var(--dark-blue);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+  header {
+    padding: 20px 7%;
+    flex-direction: column;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .nav-buttons {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .nav-buttons a,
+  .nav-buttons button {
+    padding: 10px 14px;
+  }
+
+  main {
+    padding: 30px 15px;
+  }
+
+  .profile-card {
+    padding: 28px 20px;
+  }
+
+  .profile-card h1 {
+    font-size: 24px;
+  }
+
+  /* Label above the value on small screens. */
+  .profile-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .profile-row dd {
+    text-align: left;
+  }
+}

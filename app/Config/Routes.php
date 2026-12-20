@@ -13,3 +13,4 @@ $routes->post('login', 'LoginController::authenticate', ['filter' => 'guest']);
 $routes->post('logout', 'LoginController::logout');
 
 $routes->get('home', 'HomeController::index', ['filter' => 'auth']);
+$routes->get('profile', 'ProfileController::index', ['filter' => 'auth']);

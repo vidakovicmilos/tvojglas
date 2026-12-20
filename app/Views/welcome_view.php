@@ -27,6 +27,10 @@
                     Početna
                 </a>
 
+                <a href="<?= base_url('profile') ?>" class="nav-login">
+                    Profil
+                </a>
+
                 <form action="<?= base_url('logout') ?>" method="post">
                     <?= csrf_field() ?>
                     <button type="submit" class="nav-login">
