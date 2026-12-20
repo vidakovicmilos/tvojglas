@@ -1,0 +1,444 @@
+:root {
+  --dark-blue: #0b1f4d;
+  --primary-blue: #123b82;
+  --blue: #1769c2;
+  --light-blue: #55b8ff;
+  --light-blue-hover: #80cbff;
+  --white: #ffffff;
+  --light-bg: #f4f8ff;
+  --button-text: #082653;
+  --border: #d5e2f5;
+  --muted-text: #5a6b8c;
+  --verified-green: #1b7a3d;
+  --verified-green-bg: #e8f6ed;
+  --verified-green-border: #b9e2c8;
+  --unverified-orange: #a35200;
+  --unverified-orange-bg: #fff3e5;
+  --unverified-orange-border: #f5d2a8;
+  --error: #c62828;
+  --error-bg: #fdecec;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background: var(--light-bg);
+  color: var(--dark-blue);
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER (dark blue, so the logo stays visible) */
+
+header {
+  background: var(--dark-blue);
+  padding: 22px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo a {
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.logo a:hover {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+.logo .tvoj {
+  color: var(--white);
+}
+
+.logo .glas {
+  color: var(--light-blue);
+}
+
+/* NAVIGATION */
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* The logout form must not affect the button layout. */
+.nav-buttons form {
+  display: contents;
+}
+
+.nav-buttons a,
+.nav-buttons button {
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 21px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.nav-link {
+  color: var(--white);
+  border: 1px solid transparent;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* The page that is currently open. */
+.nav-link.active {
+  color: var(--light-blue);
+  border-color: var(--light-blue);
+}
+
+.nav-logout {
+  background: var(--light-blue);
+  color: var(--button-text);
+  border: 1px solid var(--light-blue);
+}
+
+.nav-logout:hover {
+  background: var(--light-blue-hover);
+  border-color: var(--light-blue-hover);
+  transform: translateY(-2px);
+}
+
+/* MAIN CONTENT */
+
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+}
+
+/* STUDENTS CARD */
+
+.students-card {
+  width: 100%;
+  max-width: 900px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 35px;
+}
+
+.students-card h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--blue);
+  margin-bottom: 24px;
+}
+
+/* MESSAGES */
+
+.alert {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.alert-success {
+  color: var(--verified-green);
+  background: var(--verified-green-bg);
+  border: 1px solid var(--verified-green);
+}
+
+.alert-error {
+  color: var(--error);
+  background: var(--error-bg);
+  border: 1px solid var(--error);
+}
+
+/* VERIFY USER */
+
+.verify-box {
+  margin-bottom: 28px;
+}
+
+.btn-verify {
+  display: inline-block;
+  list-style: none; /* hides the default <details> arrow */
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 21px;
+  color: var(--white);
+  background: var(--blue);
+  border: 1px solid var(--blue);
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.btn-verify::-webkit-details-marker {
+  display: none; /* hides the default arrow in Safari */
+}
+
+.btn-verify:hover {
+  background: var(--primary-blue);
+  border-color: var(--primary-blue);
+}
+
+.verify-form {
+  margin-top: 16px;
+  padding: 20px;
+  background: var(--light-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.verify-form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.verify-row {
+  display: flex;
+  gap: 10px;
+}
+
+.verify-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--dark-blue);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.verify-row input:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.verify-row input.is-invalid {
+  border-color: var(--error);
+}
+
+.btn-confirm {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 21px;
+  color: var(--button-text);
+  background: var(--light-blue);
+  border: 1px solid var(--light-blue);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-confirm:hover {
+  background: var(--light-blue-hover);
+  border-color: var(--light-blue-hover);
+}
+
+/* FILTER */
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.filter-link {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 999px;
+  color: var(--blue);
+  background: var(--white);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+.filter-link:hover {
+  background: var(--light-bg);
+}
+
+/* The filter that is currently selected. */
+.filter-link.active {
+  color: var(--white);
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+/* TABLE */
+
+.students-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.students-table th {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted-text);
+  padding: 12px 14px;
+  border-bottom: 2px solid var(--border);
+}
+
+.students-table td {
+  font-size: 15px;
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  /* Long usernames or names must not cause horizontal scrolling. */
+  overflow-wrap: anywhere;
+}
+
+.students-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.status-badge.verified {
+  color: var(--verified-green);
+  background: var(--verified-green-bg);
+  border-color: var(--verified-green-border);
+}
+
+.status-badge.unverified {
+  color: var(--unverified-orange);
+  background: var(--unverified-orange-bg);
+  border-color: var(--unverified-orange-border);
+}
+
+.empty-message {
+  color: var(--muted-text);
+  font-size: 15px;
+  padding: 20px 0;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: var(--muted-text);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+footer strong {
+  color: var(--dark-blue);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+  header {
+    padding: 20px 7%;
+    flex-direction: column;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .nav-buttons {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .nav-buttons a,
+  .nav-buttons button {
+    padding: 10px 14px;
+  }
+
+  main {
+    padding: 30px 15px;
+  }
+
+  .students-card {
+    padding: 28px 20px;
+  }
+
+  .students-card h1 {
+    font-size: 24px;
+  }
+
+  /* Input and "Potvrdi" button one below the other. */
+  .verify-row {
+    flex-direction: column;
+  }
+
+  .verify-form {
+    padding: 16px;
+  }
+
+  /* Each row becomes a small card: column name above each value. */
+  .students-table thead {
+    display: none;
+  }
+
+  .students-table tr {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .students-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .students-table td {
+    display: block;
+    padding: 6px 0;
+    border-bottom: none;
+  }
+
+  .students-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted-text);
+    margin-bottom: 2px;
+  }
+}

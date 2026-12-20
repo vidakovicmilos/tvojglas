@@ -30,6 +30,12 @@
                 Profil
             </a>
 
+            <?php if (session()->get('role') === 'admin'): ?>
+                <a href="<?= base_url('students') ?>" class="nav-link">
+                    Studenti
+                </a>
+            <?php endif ?>
+
             <form action="<?= base_url('logout') ?>" method="post">
                 <?= csrf_field() ?>
                 <button type="submit" class="nav-logout">

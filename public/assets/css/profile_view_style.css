@@ -220,6 +220,7 @@ footer strong {
 
   .nav-buttons {
     width: 100%;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
   }
