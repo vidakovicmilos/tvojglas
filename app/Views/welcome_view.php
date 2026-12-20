@@ -27,15 +27,15 @@
                     Početna
                 </a>
 
-                <a href="<?= base_url('profile') ?>" class="nav-login">
-                    Profil
-                </a>
-
                 <?php if (session()->get('role') === 'admin'): ?>
                     <a href="<?= base_url('students') ?>" class="nav-login">
                         Studenti
                     </a>
                 <?php endif; ?>
+
+                <a href="<?= base_url('profile') ?>" class="nav-login">
+                    Profil
+                </a>
 
                 <form action="<?= base_url('logout') ?>" method="post">
                     <?= csrf_field() ?>

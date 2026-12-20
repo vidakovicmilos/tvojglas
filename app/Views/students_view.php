@@ -26,13 +26,13 @@
                 Početna
             </a>
 
-            <a href="<?= base_url('profile') ?>" class="nav-link">
-                Profil
-            </a>
-
             <!-- This page is admin-only (AdminFilter), so the link is always shown here. -->
             <a href="<?= base_url('students') ?>" class="nav-link active" aria-current="page">
                 Studenti
+            </a>
+
+            <a href="<?= base_url('profile') ?>" class="nav-link">
+                Profil
             </a>
 
             <form action="<?= base_url('logout') ?>" method="post">
