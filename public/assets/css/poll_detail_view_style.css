@@ -1,10 +1,5 @@
 /* Loaded after home_view_style.css: only the parts specific to the poll detail page. */
 
-:root {
-  --error: #c62828;
-  --error-bg: #fdecec;
-}
-
 .page-narrow {
   max-width: 820px;
 }
@@ -31,6 +26,7 @@
   padding: 36px 35px;
 }
 
+/* Status badge on the left, admin buttons on the right. */
 .poll-detail-top {
   display: flex;
   align-items: center;
@@ -160,28 +156,6 @@
 
 .btn-danger:hover {
   background: var(--error-bg);
-}
-
-/* MESSAGES (same look as on the students page) */
-
-.alert {
-  margin-bottom: 20px;
-  padding: 12px 14px;
-  font-size: 14px;
-  font-weight: 700;
-  border-radius: 8px;
-}
-
-.alert-success {
-  color: var(--active-green);
-  background: var(--active-green-bg);
-  border: 1px solid var(--active-green);
-}
-
-.alert-error {
-  color: var(--error);
-  background: var(--error-bg);
-  border: 1px solid var(--error);
 }
 
 /* CLOSED POLL / ALREADY VOTED */

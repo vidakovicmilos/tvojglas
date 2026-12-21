@@ -15,6 +15,8 @@
   --closed-gray: #5f6773;
   --closed-gray-bg: #f1f3f6;
   --closed-gray-border: #d7dce3;
+  --error: #c62828;
+  --error-bg: #fdecec;
 }
 
 * {
@@ -175,6 +177,28 @@ header {
   padding: 8px 14px;
 }
 
+/* MESSAGES (same look as on the students page) */
+
+.alert {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.alert-success {
+  color: var(--active-green);
+  background: var(--active-green-bg);
+  border: 1px solid var(--active-green);
+}
+
+.alert-error {
+  color: var(--error);
+  background: var(--error-bg);
+  border: 1px solid var(--error);
+}
+
 /* HERO */
 
 .hero {
@@ -311,7 +335,20 @@ header {
 
 /* POLL CARD (the whole card is a link) */
 
+/* Holds the card and the admin delete button; lifts both together on hover. */
+.poll-card-wrap {
+  position: relative;
+  display: flex;
+  transition: transform 0.2s ease;
+}
+
+.poll-card-wrap:hover {
+  transform: translateY(-2px);
+}
+
 .poll-card {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -321,14 +358,39 @@ header {
   padding: 24px;
   color: inherit;
   text-decoration: none;
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .poll-card:hover {
   border-color: var(--blue);
-  transform: translateY(-2px);
+}
+
+/* ADMIN: DELETE ICON (top-right corner of a closed poll card) */
+
+.card-delete-form {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+
+.btn-delete-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--muted-text);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-delete-icon:hover {
+  color: var(--error);
+  border-color: var(--error);
+  background: var(--error-bg);
 }
 
 .poll-card:hover .btn-secondary {

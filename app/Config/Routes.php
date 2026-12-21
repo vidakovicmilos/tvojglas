@@ -24,3 +24,4 @@ $routes->post('students/verify', 'StudentsController::verify', ['filter' => 'adm
 $routes->get('polls/create', 'PollsController::create', ['filter' => 'admin']);
 $routes->post('polls', 'PollsController::store', ['filter' => 'admin']);
 $routes->post('polls/(:num)/close', 'PollsController::close/$1', ['filter' => 'admin']);
+$routes->post('polls/(:num)/delete', 'PollsController::delete/$1', ['filter' => 'admin']);

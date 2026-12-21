@@ -87,6 +87,10 @@
             </svg>
         </section>
 
+        <?php if (session('success')): ?>
+            <div class="alert alert-success"><?= esc(session('success')) ?></div>
+        <?php endif ?>
+
         <!-- ADMIN OVERVIEW -->
         <?php if ($isAdmin): ?>
             <section class="admin-bar">
@@ -128,37 +132,60 @@
                 <?php else: ?>
                     <div class="poll-grid">
                         <?php foreach ($polls as $poll): ?>
-                            <!-- The whole card is a link to the poll's detail page. -->
-                            <a href="<?= base_url('polls/' . $poll['id']) ?>" class="poll-card">
-                                <?php if ($poll['status'] === 'active'): ?>
-                                    <span class="poll-status active">AKTIVNO</span>
-                                <?php else: ?>
-                                    <span class="poll-status closed">ZATVORENO</span>
+                            <!-- The wrapper holds the card link and, for admins, the delete form
+                                 (a form cannot be placed inside a link). -->
+                            <div class="poll-card-wrap">
+                                <!-- The whole card is a link to the poll's detail page. -->
+                                <a href="<?= base_url('polls/' . $poll['id']) ?>" class="poll-card">
+                                    <?php if ($poll['status'] === 'active'): ?>
+                                        <span class="poll-status active">AKTIVNO</span>
+                                    <?php else: ?>
+                                        <span class="poll-status closed">ZATVORENO</span>
+                                    <?php endif ?>
+    
+                                    <h3><?= esc($poll['title']) ?></h3>
+    
+                                    <p class="poll-description"><?= esc($poll['description']) ?></p>
+    
+                                    <ul class="results">
+                                        <?php foreach ($poll['options'] as $option): ?>
+                                            <li class="result<?= $option['isLeading'] ? ' leading' : '' ?>">
+                                                <div class="result-label">
+                                                    <span><?= esc($option['optionText']) ?></span>
+                                                    <span class="result-numbers"><?= $option['votes'] ?> glasova</span>
+                                                </div>
+                                                <div class="progress">
+                                                    <div class="progress-fill" style="width: <?= $option['percent'] ?>%;"></div>
+                                                </div>
+                                            </li>
+                                        <?php endforeach ?>
+                                    </ul>
+    
+                                    <div class="poll-footer">
+                                        <span class="total-votes">Ukupno glasalo: <strong><?= $poll['totalVotes'] ?></strong> studenata</span>
+                                        <span class="btn-secondary btn-small">Pogledaj glasanje</span>
+                                    </div>
+                                </a>
+    
+                                <?php if ($isAdmin && $poll['status'] === 'closed'): ?>
+                                    <!-- Only closed polls can be deleted (also checked in PollsController::delete()). -->
+                                    <form class="card-delete-form" method="post"
+                                        action="<?= base_url('polls/' . $poll['id'] . '/delete') ?>"
+                                        onsubmit="return confirm('Da li sigurno želiš da obrišeš ovo glasanje? Biće trajno obrisane i sve opcije i svi glasovi. Ova radnja se ne može poništiti.');">
+                                        <?= csrf_field() ?>
+                                        <button type="submit" class="btn-delete-icon" title="Obriši glasanje" aria-label="Obriši glasanje">
+                                            <!-- Trash can icon -->
+                                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
+                                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M3 6h18" />
+                                                <path d="M8 6V4h8v2" />
+                                                <path d="M19 6l-1 14H6L5 6" />
+                                                <path d="M10 11v6M14 11v6" />
+                                            </svg>
+                                        </button>
+                                    </form>
                                 <?php endif ?>
-
-                                <h3><?= esc($poll['title']) ?></h3>
-
-                                <p class="poll-description"><?= esc($poll['description']) ?></p>
-
-                                <ul class="results">
-                                    <?php foreach ($poll['options'] as $option): ?>
-                                        <li class="result<?= $option['isLeading'] ? ' leading' : '' ?>">
-                                            <div class="result-label">
-                                                <span><?= esc($option['optionText']) ?></span>
-                                                <span class="result-numbers"><?= $option['votes'] ?> glasova</span>
-                                            </div>
-                                            <div class="progress">
-                                                <div class="progress-fill" style="width: <?= $option['percent'] ?>%;"></div>
-                                            </div>
-                                        </li>
-                                    <?php endforeach ?>
-                                </ul>
-
-                                <div class="poll-footer">
-                                    <span class="total-votes">Ukupno glasalo: <strong><?= $poll['totalVotes'] ?></strong> studenata</span>
-                                    <span class="btn-secondary btn-small">Pogledaj glasanje</span>
-                                </div>
-                            </a>
+                            </div>
                         <?php endforeach ?>
                     </div>
                 <?php endif ?>

@@ -274,4 +274,55 @@ class PollsController extends BaseController
         return redirect()->to('polls/' . $id)
             ->with('success', 'Glasanje je zatvoreno. Novi glasovi više nisu mogući.');
     }
+
+    // Access is protected by the 'admin' filter in app/Config/Routes.php.
+    // Deletes a closed poll together with all its options and votes.
+    public function delete(int $id)
+    {
+        // Checked here as well, so the delete never runs for a non-admin,
+        // even if the route filter is changed by mistake.
+        if (session()->get('role') !== 'admin') {
+            return redirect()->to('home');
+        }
+
+        $db    = Database::connect();
+        $error = null;
+
+        // Votes, options and the poll are deleted together, or not at all.
+        $db->transBegin();
+
+        try {
+            // FOR UPDATE locks the poll row, so its status cannot change during the delete.
+            $poll = $db->query('SELECT id, status FROM polls WHERE id = ? FOR UPDATE', [$id])->getRowArray();
+
+            if ($poll === null) {
+                $db->transRollback();
+
+                throw PageNotFoundException::forPageNotFound();
+            }
+
+            if ($poll['status'] !== 'closed') {
+                $error = 'Može se obrisati samo zatvoreno glasanje.';
+                $db->transRollback();
+            } else {
+                (new PollVoteModel())->where('pollId', $id)->delete();
+                (new PollOptionModel())->where('pollId', $id)->delete();
+                (new PollModel())->delete($id);
+
+                $db->transCommit();
+            }
+        } catch (DatabaseException $e) {
+            $db->transRollback();
+            log_message('error', 'Deleting a poll failed: ' . $e->getMessage());
+
+            $error = 'Glasanje nije obrisano. Pokušaj ponovo.';
+        }
+
+        if ($error !== null) {
+            return redirect()->to('polls/' . $id)->with('error', $error);
+        }
+
+        return redirect()->to('home')
+            ->with('success', 'Glasanje je obrisano, zajedno sa svim opcijama i glasovima.');
+    }
 }

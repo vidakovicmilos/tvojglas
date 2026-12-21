@@ -74,6 +74,15 @@
                         <button type="submit" class="btn-danger">Zatvori glasanje</button>
                     </form>
                 <?php endif ?>
+
+                <?php if ($isAdmin && $poll['status'] === 'closed'): ?>
+                    <!-- Only closed polls can be deleted (also checked in PollsController::delete()). -->
+                    <form method="post" action="<?= base_url('polls/' . $poll['id'] . '/delete') ?>"
+                        onsubmit="return confirm('Da li sigurno želiš da obrišeš ovo glasanje? Biće trajno obrisane i sve opcije i svi glasovi. Ova radnja se ne može poništiti.');">
+                        <?= csrf_field() ?>
+                        <button type="submit" class="btn-danger">Obriši glasanje</button>
+                    </form>
+                <?php endif ?>
             </div>
 
             <h1><?= esc($poll['title']) ?></h1>
