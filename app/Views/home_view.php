@@ -105,10 +105,9 @@
                     </div>
                 </dl>
 
-                <!-- Visual only for now; creating polls will be added with the backend. -->
-                <button type="button" class="btn-primary btn-create">
+                <a href="<?= base_url('polls/create') ?>" class="btn-primary btn-create">
                     + Kreiraj glasanje
-                </button>
+                </a>
             </section>
         <?php endif ?>
 
@@ -145,7 +144,7 @@
                                     <?php foreach ($poll['options'] as $option): ?>
                                         <li class="result<?= $option['isLeading'] ? ' leading' : '' ?>">
                                             <div class="result-label">
-                                                <span><?= esc($option['label']) ?></span>
+                                                <span><?= esc($option['optionText']) ?></span>
                                                 <span class="result-numbers"><?= $option['votes'] ?> glasova</span>
                                             </div>
                                             <div class="progress">

@@ -52,6 +52,14 @@
         <a href="<?= base_url('home') ?>" class="back-link">← Nazad na sva glasanja</a>
 
         <article class="poll-detail">
+            <?php if (session('success')): ?>
+                <div class="alert alert-success"><?= esc(session('success')) ?></div>
+            <?php endif ?>
+
+            <?php if (session('error')): ?>
+                <div class="alert alert-error"><?= esc(session('error')) ?></div>
+            <?php endif ?>
+
             <div class="poll-detail-top">
                 <?php if ($poll['status'] === 'active'): ?>
                     <span class="poll-status active">AKTIVNO</span>
@@ -60,8 +68,11 @@
                 <?php endif ?>
 
                 <?php if ($isAdmin && $poll['status'] === 'active'): ?>
-                    <!-- Visual only for now; closing polls will be added with the backend. -->
-                    <button type="button" class="btn-danger">Zatvori glasanje</button>
+                    <form method="post" action="<?= base_url('polls/' . $poll['id'] . '/close') ?>"
+                        onsubmit="return confirm('Da li sigurno želiš da zatvoriš ovo glasanje? Nakon zatvaranja glasanje više nije moguće.');">
+                        <?= csrf_field() ?>
+                        <button type="submit" class="btn-danger">Zatvori glasanje</button>
+                    </form>
                 <?php endif ?>
             </div>
 
@@ -71,29 +82,35 @@
 
             <p class="total-votes">Ukupno glasalo: <strong><?= $poll['totalVotes'] ?></strong> studenata</p>
 
-            <?php if ($poll['status'] === 'active'): ?>
-                <!-- VOTING (visual only: the form is not sent anywhere yet) -->
+            <?php if ($canVote): ?>
+                <!-- VOTING -->
                 <section class="detail-block">
                     <h2>Izaberi jednu opciju</h2>
 
-                    <form class="vote-form">
+                    <form class="vote-form" method="post" action="<?= base_url('polls/' . $poll['id'] . '/vote') ?>">
+                        <?= csrf_field() ?>
+
                         <!-- Radio buttons with the same name allow only one choice. -->
-                        <?php foreach ($poll['options'] as $index => $option): ?>
+                        <?php foreach ($poll['options'] as $option): ?>
                             <label class="vote-option">
-                                <input type="radio" name="option" value="<?= $index ?>">
+                                <input type="radio" name="optionId" value="<?= $option['id'] ?>" required>
                                 <span class="vote-check" aria-hidden="true"></span>
-                                <span class="vote-label"><?= esc($option['label']) ?></span>
+                                <span class="vote-label"><?= esc($option['optionText']) ?></span>
                             </label>
                         <?php endforeach ?>
 
-                        <!-- type="button", so nothing is submitted until the backend exists. -->
-                        <button type="button" class="btn-primary btn-vote">Glasaj</button>
+                        <button type="submit" class="btn-primary btn-vote">Glasaj</button>
                     </form>
                 </section>
-            <?php else: ?>
-                <div class="ended-notice">
+            <?php elseif ($poll['status'] === 'closed'): ?>
+                <div class="notice">
                     <strong>Glasanje je završeno.</strong>
                     Glasanje više nije moguće, a konačni rezultati su prikazani ispod.
+                </div>
+            <?php elseif ($votedOptionId !== null): ?>
+                <div class="notice">
+                    <strong>Već ste glasali u ovom glasanju.</strong>
+                    Tvoj izbor je označen u rezultatima ispod.
                 </div>
             <?php endif ?>
 
@@ -106,9 +123,12 @@
                         <li class="result<?= $option['isLeading'] ? ' leading' : '' ?>">
                             <div class="result-label">
                                 <span>
-                                    <?= esc($option['label']) ?>
+                                    <?= esc($option['optionText']) ?>
                                     <?php if ($option['isLeading'] && $poll['status'] === 'closed'): ?>
                                         <span class="winner-badge">Pobjednik</span>
+                                    <?php endif ?>
+                                    <?php if ($votedOptionId === (int) $option['id']): ?>
+                                        <span class="your-vote-badge">Tvoj glas</span>
                                     <?php endif ?>
                                 </span>
                                 <span class="result-numbers"><?= $option['votes'] ?> glasova</span>

@@ -1,0 +1,110 @@
+/* Loaded after home_view_style.css and poll_detail_view_style.css:
+   only the form styles of the "Kreiraj glasanje" page (same look as the register form). */
+
+.poll-detail h1 {
+  color: var(--blue);
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.label-hint {
+  font-weight: 400;
+  color: var(--muted-text);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--dark-blue);
+  background: var(--light-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(23, 105, 194, 0.15);
+}
+
+.form-group input.is-invalid,
+.form-group textarea.is-invalid {
+  border-color: var(--error);
+}
+
+.field-error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--error);
+}
+
+/* OPTIONS */
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-row {
+  display: flex;
+  gap: 10px;
+}
+
+.option-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-remove-option {
+  flex-shrink: 0;
+  width: 46px;
+  font-family: inherit;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted-text);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-remove-option:hover {
+  color: var(--error);
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+/* "hidden" must win over display rules above. */
+.btn-remove-option[hidden],
+.btn-add-option[hidden] {
+  display: none;
+}
+
+.btn-add-option {
+  margin-top: 12px;
+}
