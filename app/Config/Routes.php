@@ -14,6 +14,7 @@ $routes->post('logout', 'LoginController::logout');
 
 $routes->get('home', 'HomeController::index', ['filter' => 'auth']);
 $routes->get('profile', 'ProfileController::index', ['filter' => 'auth']);
+$routes->get('polls/(:num)', 'HomeController::poll/$1', ['filter' => 'auth']);
 
 // Only for logged-in administrators.
 $routes->get('students', 'StudentsController::index', ['filter' => 'admin']);
